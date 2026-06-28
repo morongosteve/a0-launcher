@@ -1,6 +1,6 @@
 # A0 Launcher
 
-Desktop application shell for Agent Zero. This Electron app automatically downloads and displays the latest content from GitHub releases.
+Desktop application shell for [Agent Zero](https://github.com/agent0ai/agent-zero). This Electron app automatically downloads and displays the latest content from GitHub releases.
 
 ## Architecture
 
@@ -180,12 +180,17 @@ a0-launcher/
 │   ├── bundle-content.yml # Bundles app/ on release
 │   └── build.yml          # Builds executables
 ├── app/                   # Source content (bundled on release, NOT in executable)
-│   └── index.html
+│   ├── index.html
+│   ├── service_versions.css
+│   └── service_versions.js    # Service Versions UI (Docker version management)
 ├── shell/                 # Electron shell (packaged)
 │   ├── assets/           # Icons and entitlements
+│   ├── docker/           # Docker helpers for the Service Versions feature
+│   ├── service_versions/ # Service Versions backend logic
 │   ├── main.js           # Main process
 │   ├── preload.js        # Context bridge
 │   └── loading.html      # Loading screen
+├── scripts/              # Build helpers (write-build-info.js, bootstrap-macos.sh)
 ├── forge.config.js       # Electron Forge config
 └── package.json
 ```
